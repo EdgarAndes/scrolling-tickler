@@ -1,0 +1,74 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&display=swap');
+
+body{
+  font-family: "Google Sans Code", monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 100px 50px;
+}
+
+h1{text-align: center; margin-block-end: 2.5rem;}
+
+.stock-ticker{
+  font-size: 15px;
+  padding-block: 8px;
+  border-block: 1px solid #000;
+  display: flex;
+  --gap: 20px;
+  gap: var(--gap);
+  overflow: hidden;
+  user-select: none;
+}
+
+.stock-ticker ul{
+  list-style: none;
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap);
+
+  animation: scroll 20s linear infinite;
+}
+
+.stock-ticker:hover ul{
+ animation-play-state: paused;
+}
+
+@keyframes scroll {
+  to{
+    transform: translateX(calc(-100% - 20px));
+  }
+}
+
+/*.stock-ticker ul:first-child{background-color: yellow;}
+.stock-ticker ul:last-child{background-color: rgb(255, 0, 191);}*/
+
+.stock-ticker .company, .stock-ticker .price{
+  font-weight: bold;
+}
+
+.stock-ticker .price{
+  margin-inline: 4px;
+}
+
+.stock-ticker .bull::before{
+  content: '↑';
+}
+
+.stock-ticker .bear::before{
+  content: '↓';
+}
+
+.stock-ticker .bull .change,
+.stock-ticker .bull::before{
+  color: #089981;
+}
+
+.stock-ticker .bear .change,
+.stock-ticker .bear::before{
+  color: #f23645;
+}
